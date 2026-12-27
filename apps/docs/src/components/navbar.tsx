@@ -15,19 +15,15 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl transition-all">
-      <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto flex h-[72px] items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground group-hover:scale-105 transition-transform">
             <FolderTree className="h-5 w-5" />
-            <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 opacity-0 blur group-hover:opacity-40 transition-opacity" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+            <span className="font-bold text-lg tracking-tight">
               RepoAtlas
-            </span>
-            <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest -mt-1">
-              v0.2.1 • Open Source
             </span>
           </div>
         </Link>
@@ -100,6 +96,7 @@ export function Navbar() {
           {/* GitHub Repository Link */}
           <a
             href="https://github.com/akshaykumar33/RepoAtlas"
+            aria-label="Star on GitHub"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-foreground text-background font-medium text-xs shadow-sm hover:opacity-90 transition-opacity"

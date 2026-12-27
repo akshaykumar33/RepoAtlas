@@ -78,6 +78,7 @@ export function CommandBuilder() {
                 Theme Preset
               </label>
               <select
+                aria-label="Theme Preset"
                 value={theme}
                 onChange={(e) => setTheme(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-border bg-muted/40 font-medium text-xs"
@@ -97,6 +98,7 @@ export function CommandBuilder() {
                 Icon Pack
               </label>
               <select
+                aria-label="Icon Pack"
                 value={iconPack}
                 onChange={(e) => setIconPack(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-border bg-muted/40 font-medium text-xs"
@@ -128,6 +130,7 @@ export function CommandBuilder() {
                 Sorting Strategy
               </label>
               <select
+                aria-label="Sorting Strategy"
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-border bg-muted/40 font-medium text-xs"

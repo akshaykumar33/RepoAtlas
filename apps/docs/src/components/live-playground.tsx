@@ -323,6 +323,7 @@ export function LivePlayground() {
               <Layers className="h-3.5 w-3.5 text-blue-500" /> Preset Repository
             </label>
             <select
+              aria-label="Preset Repository"
               value={selectedPreset}
               onChange={(e) => setSelectedPreset(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-border bg-muted/40 font-medium text-xs focus:outline-none focus:ring-2 focus:ring-primary"
@@ -338,6 +339,7 @@ export function LivePlayground() {
               <Palette className="h-3.5 w-3.5 text-purple-500" /> Theme Preset
             </label>
             <select
+              aria-label="Theme Preset"
               value={theme}
               onChange={(e) => setTheme(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-border bg-muted/40 font-medium text-xs focus:outline-none focus:ring-2 focus:ring-primary"
@@ -359,6 +361,7 @@ export function LivePlayground() {
               <Settings2 className="h-3.5 w-3.5 text-emerald-500" /> Icon Pack
             </label>
             <select
+              aria-label="Icon Pack"
               value={iconPack}
               onChange={(e) => setIconPack(e.target.value as IconPack)}
               className="w-full px-3 py-2 rounded-lg border border-border bg-muted/40 font-medium text-xs focus:outline-none focus:ring-2 focus:ring-primary"
@@ -377,6 +380,7 @@ export function LivePlayground() {
               <Sliders className="h-3.5 w-3.5 text-pink-500" /> Mode / Exporter
             </label>
             <select
+              aria-label="Mode / Exporter"
               value={exportFormat}
               onChange={(e) => setExportFormat(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-border bg-muted/40 font-medium text-xs focus:outline-none focus:ring-2 focus:ring-primary"
