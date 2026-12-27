@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useState } from 'react';
 
 const THEME_PREVIEWS = [
