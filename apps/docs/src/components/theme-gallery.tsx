@@ -88,9 +88,6 @@ export function ThemeGallery() {
   return (
     <section id="themes" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col items-center text-center space-y-4 mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-semibold">
-          <Sparkles className="h-3.5 w-3.5" /> High Precision Themes
-        </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
           Visual Aesthetics That Impress
         </h2>
