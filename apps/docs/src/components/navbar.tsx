@@ -100,6 +100,7 @@ export function Navbar() {
           {/* GitHub Repository Link */}
           <a
             href="https://github.com/akshaykumar33/RepoAtlas"
+            aria-label="Star on GitHub"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-foreground text-background font-medium text-xs shadow-sm hover:opacity-90 transition-opacity"

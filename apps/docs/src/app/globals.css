@@ -4,21 +4,32 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
+    --background: 205 42% 91%;
+    --foreground: 212 48% 15%;
+    --card: 205 60% 98%;
     --card-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
+    --primary: 208 92% 34%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
+    --secondary: 205 45% 94%;
     --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
+    --muted: 205 40% 93%;
+    --muted-foreground: 211 24% 35%;
+    --accent: 205 45% 90%;
     --accent-foreground: 222.2 47.4% 11.2%;
-    --border: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.75rem;
+    --border: 207 32% 84%;
+    --ring: 208 92% 34%;
+    --radius: 1.1rem;
+    --shade: 28 66 104;
+    --clay:
+      0 22px 40px -18px rgb(var(--shade) / 0.42), 0 4px 10px rgb(var(--shade) / 0.1),
+      inset 0 -7px 14px rgb(var(--shade) / 0.12), inset 0 6px 10px rgb(255 255 255 / 0.95);
+    --clay-small:
+      0 8px 14px -6px rgb(var(--shade) / 0.36), inset 0 -4px 7px rgb(var(--shade) / 0.13),
+      inset 0 3px 5px rgb(255 255 255 / 0.95);
+    --clay-accent:
+      0 12px 20px -8px rgb(7 88 158 / 0.6), inset 0 -5px 9px rgb(0 38 82 / 0.38),
+      inset 0 4px 6px rgb(255 255 255 / 0.3);
+    --dent: inset 0 4px 9px rgb(var(--shade) / 0.22), inset 0 -3px 5px rgb(255 255 255 / 0.85);
   }
 
   .dark {
@@ -45,13 +56,15 @@
   }
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
   }
 }
 
 /* Glassmorphism & Custom Scrollbar */
 .glass-panel {
-  @apply bg-white/70 dark:bg-card/70 backdrop-blur-xl border border-border/60 shadow-xl shadow-black/5;
+  @apply bg-card dark:bg-card/70 border border-transparent dark:border-border/60;
 }
 
 .glass-glow {
@@ -63,8 +76,15 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(147, 51, 234, 0.3), transparent 70%);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.4),
+    rgba(147, 51, 234, 0.3),
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   mask-composite: exclude;
   pointer-events: none;
 }
@@ -78,4 +98,113 @@
 }
 ::-webkit-scrollbar-thumb {
   @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40 transition-colors;
+}
+
+/* Clay surfaces for the light theme: lit from above, soft drop below. */
+html:not(.dark) .glass-panel,
+html:not(.dark) main .rounded-2xl.border {
+  background: hsl(var(--card));
+  border-color: transparent;
+  box-shadow: var(--clay);
+  border-radius: 28px;
+}
+html:not(.dark) main .rounded-2xl.border .rounded-2xl.border {
+  box-shadow: var(--clay-small);
+  border-radius: 20px;
+}
+html:not(.dark) main :is(button, a).rounded-xl:not(.bg-primary):not([class*='bg-blue']),
+html:not(.dark) main div.rounded-xl.border {
+  border-color: transparent;
+  background-color: hsl(var(--card));
+  box-shadow: var(--clay-small);
+}
+html:not(.dark) :is(.bg-primary, a[class*='bg-blue-6'], button[class*='bg-blue-6']) {
+  background: hsl(var(--primary));
+  color: #fff;
+  box-shadow: var(--clay-accent);
+}
+html:not(.dark) main :is(input, textarea, select) {
+  background: hsl(var(--muted));
+  border-color: transparent;
+  box-shadow: var(--dent);
+}
+html:not(.dark) .glass-glow::before {
+  display: none;
+}
+:is(a, button):active {
+  transform: scale(0.98);
+}
+:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Coloured text dark enough to read (4.5:1) on the light clay surfaces. */
+html:not(.dark) :is(.text-amber-300, .text-amber-400, .text-amber-500, .text-amber-600) {
+  color: #7c4203;
+}
+html:not(.dark) :is(.text-orange-300, .text-orange-400, .text-orange-500, .text-orange-600) {
+  color: #8f3408;
+}
+html:not(.dark) :is(.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-emerald-600) {
+  color: #05583f;
+}
+html:not(.dark) :is(.text-green-300, .text-green-400, .text-green-500, .text-green-600) {
+  color: #14532d;
+}
+html:not(.dark) :is(.text-purple-300, .text-purple-400, .text-purple-500, .text-purple-600) {
+  color: #5b2a9d;
+}
+html:not(.dark) :is(.text-indigo-300, .text-indigo-400, .text-indigo-500, .text-indigo-600) {
+  color: #3b34a0;
+}
+html:not(.dark) :is(.text-blue-300, .text-blue-400, .text-blue-500, .text-blue-600) {
+  color: #1a4796;
+}
+html:not(.dark) :is(.text-rose-300, .text-rose-400, .text-rose-500, .text-rose-600) {
+  color: #9d1540;
+}
+html:not(.dark) :is(.text-pink-300, .text-pink-400, .text-pink-500, .text-pink-600) {
+  color: #94195a;
+}
+html:not(.dark) :is(.text-red-300, .text-red-400, .text-red-500, .text-red-600) {
+  color: #991b1b;
+}
+html:not(.dark) :is([class*='bg-black'], pre, [class*='bg-[#0d1117]']) .text-emerald-400 {
+  color: #6ee7b7;
+}
+html:not(.dark) pre,
+html:not(.dark) pre code {
+  color: #f5f5f5;
+}
+html:not(.dark) .token.comment {
+  color: #9aa5b1 !important;
+}
+/* Panels that stay dark keep light ink. */
+html:not(.dark)
+  :is([class*='bg-black/'], [class*='bg-[#'], pre)
+  :is([class*='text-purple-'], [class*='text-blue-']),
+html:not(.dark) [class*='bg-black/']:is([class*='text-purple-'], [class*='text-blue-']) {
+  color: #c4b5fd;
+}
+html:not(.dark) [class*='bg-black/'].text-emerald-400 {
+  color: #6ee7b7;
+}
+html:not(.dark) pre {
+  background-color: #0d1117;
+  border-radius: 16px;
+}
+html:not(.dark) .token.comment,
+html:not(.dark) span[class*='token'][style*='rgb(92, 99, 112)'] {
+  color: #9aa5b1 !important;
 }
